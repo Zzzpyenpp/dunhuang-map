@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>漂泊的敦煌 · 文物流散地图（1900—1949）</title>
+    <script>
+      // 兜底：新版 Cesium 亦可读取该全局变量定位静态资源
+      // 相对路径写法兼容子路径托管（如 Gitee Pages 的 /仓库名/）
+      window.CESIUM_BASE_URL = './cesium/'
+    </script>
+    <script type="module" crossorigin src="./assets/index-_bX8KHsF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9tKiEee.css">
+  </head>
+  <body>
+    <div id="cesiumContainer"></div>
+
+    <!-- 标题 -->
+    <header id="titlebar">
+      <h1>🏜️ 漂泊的敦煌</h1>
+      <p class="sub">法、美、日、英藏中国文物流散路线 · 1900—1949</p>
+      <button id="homeBtn" title="回到全景视角">🗺 全景</button>
+    </header>
+
+    <!-- 侧栏开关 -->
+    <button id="sidebarToggle" title="展开/收起文物列表">☰ 文物列表</button>
+
+    <!-- 文物列表 -->
+    <aside id="sidebar">
+      <div id="sidebarInner"></div>
+      <div id="sidebarFooter"></div>
+    </aside>
+
+    <!-- 详情面板 -->
+    <aside id="detail" class="hidden">
+      <button id="detailClose" title="关闭">✕</button>
+      <div id="detailContent"></div>
+    </aside>
+
+    <!-- 时间轴 -->
+    <div id="timeline">
+      <div class="tl-top">
+        <button id="playBtn" title="播放/暂停时间动画">▶ 播放</button>
+        <div id="yearLabel">全部（1895—1975）</div>
+        <button id="resetBtn" title="显示全部">⟲ 全部</button>
+      </div>
+      <input type="range" id="yearSlider" min="1895" max="1975" step="1" value="1975" />
+      <div class="tl-scale"><span>1895</span><span>1915</span><span>1935</span><span>1955</span><span>1975</span></div>
+    </div>
+
+    <!-- 图例 -->
+    <div id="legend">
+      <div class="legend-title">图例</div>
+      <div class="legend-item"><span class="swatch" style="background:#F59E0B"></span>出土地</div>
+      <div class="legend-item"><span class="swatch" style="background:#64748B"></span>中转地</div>
+      <div class="legend-item"><span class="swatch" style="background:#3B82F6"></span>法国馆藏</div>
+      <div class="legend-item"><span class="swatch" style="background:#EF4444"></span>美国馆藏</div>
+      <div class="legend-item"><span class="swatch" style="background:#EC4899"></span>日本馆藏</div>
+      <div class="legend-item"><span class="swatch" style="background:#8B5CF6"></span>英国馆藏</div>
+      <div class="legend-item"><span class="swatch" style="background:#0EA5E9"></span>其他馆藏（俄/德/韩等）</div>
+      <div class="legend-item"><span class="swatch" style="background:#10B981"></span>未流失 / 留在国内</div>
+    </div>
+
+    <!-- 缩放控制 -->
+    <div id="zoomCtrl">
+      <button id="zoomInBtn" title="放大（也可用鼠标滚轮 / 双指捏合）">＋</button>
+      <button id="zoomOutBtn" title="缩小（也可用鼠标滚轮 / 双指捏合）">－</button>
+    </div>
+
+    <!-- Cesium 版权信息容器 -->
+    <div id="credits"></div>
+
+  </body>
+</html>
